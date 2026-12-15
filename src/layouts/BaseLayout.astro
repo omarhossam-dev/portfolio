@@ -4,7 +4,6 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
-  url?: string;
   image?: string;
   sameAs?: string[];
 }
@@ -12,22 +11,42 @@ interface Props {
 const {
   title,
   description,
-  url = 'https://omarhossam.dev',
   image = 'https://omarhossam.dev/images/omar.jpg',
   sameAs = [],
 } = Astro.props;
 
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://omarhossam.dev').toString();
+
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': 'https://omarhossam.dev/#person',
   name: 'Omar Hossam',
   alternateName: ['عمر حسام', 'omarhossam-dev', 'omarhossamdev'],
-  url,
+  url: 'https://omarhossam.dev',
   image,
-  email: 'mailto:omar@omarhossam.dev',
-  nationality: { '@type': 'Country', name: 'Egypt' },
+  email: ['mailto:omar@omarhossam.dev', 'mailto:omarhossam50@proton.me'],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Alexandria',
+    addressCountry: 'EG',
+  },
+  nationality: {
+    '@type': 'Country',
+    name: 'Egypt',
+  },
   jobTitle: 'Full-Stack Developer',
   sameAs,
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': 'https://omarhossam.dev/#website',
+  url: 'https://omarhossam.dev',
+  name: 'Omar Hossam — عمر حسام',
+  inLanguage: ['en', 'ar'],
+  author: { '@id': 'https://omarhossam.dev/#person' },
 };
 ---
 
@@ -38,18 +57,23 @@ const personSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content="Omar Hossam, عمر حسام, omarhossam.dev, Full-Stack Developer, Astro, Next.js, TypeScript, JPLP Egypt, CKP 2027" />
+    <meta
+      name="keywords"
+      content="Omar Hossam, عمر حسام, omarhossam.dev, Full-Stack Developer, Astro, Next.js, TypeScript, JPLP Egypt, CKP 2027, Alexandria Egypt"
+    />
     <meta name="author" content="Omar Hossam" />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href={url} />
+    <link rel="canonical" href={canonicalUrl} />
 
-    <!-- Open Graph / Social Sharing -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={url} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />
     <meta property="og:site_name" content="Omar Hossam" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_EG" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -57,10 +81,10 @@ const personSchema = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
 
-    <!-- Structured Data for Google Search -->
-    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <!-- Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify([personSchema, websiteSchema])} />
 
-    <!-- Apply Theme Before Paint to Prevent Flash -->
+    <!-- Theme Init Before First Paint -->
     <script is:inline>
       (function () {
         const saved = localStorage.getItem('theme');
@@ -77,7 +101,7 @@ const personSchema = {
       rel="stylesheet"
     />
   </head>
-  <body>
+  <body class="pb-16 lg:pb-0">
     <slot />
   </body>
 </html>
