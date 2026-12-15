@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { PROFILE, STACK, COURSES, PROJECTS } from '../data/portfolio';
+import { PROFILE, EDUCATION, CERTIFICATES, STACK, COURSES, PROJECTS } from '../data/portfolio';
 
 const sameAsUrls = [PROFILE.website, ...PROFILE.socials.map((s) => s.url)];
 ---
@@ -13,32 +13,32 @@ const sameAsUrls = [PROFILE.website, ...PROFILE.socials.map((s) => s.url)];
 >
   <!-- Navbar with Theme Toggle + EN/AR Toggle -->
   <header class="sticky top-0 z-20 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur">
-    <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-5 py-4">
-      <a href="#top" class="text-lg font-bold tracking-tight">omarhossam.dev</a>
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 sm:px-6 py-4">
+      <a href="#top" class="text-base sm:text-lg font-bold tracking-tight shrink-0">omarhossam.dev</a>
 
-      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300">
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300">
         <a href="#projects" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navProjects">Projects</a>
+        <a href="#certificates" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navCerts">Certificates</a>
         <a href="#stack" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navStack">Stack</a>
         <a href="#courses" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navCourses">Courses</a>
+        <a href="#education" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navEdu">Education</a>
         <a href="#contact" class="hover:text-blue-600 dark:hover:text-blue-400" data-i18n="navContact">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <!-- Theme Toggler Button -->
+      <div class="flex items-center gap-2 shrink-0">
         <button
           id="theme-toggle"
           type="button"
           aria-label="Toggle dark or light theme"
-          class="rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+          class="rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 sm:px-3 py-1.5 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition"
         >
           🌙 Dark
         </button>
 
-        <!-- Language Toggler Button -->
         <button
           id="lang-toggle"
           type="button"
-          class="rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+          class="rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 sm:px-3 py-1.5 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition"
         >
           العربية
         </button>
@@ -46,43 +46,65 @@ const sameAsUrls = [PROFILE.website, ...PROFILE.socials.map((s) => s.url)];
     </div>
   </header>
 
-  <main id="top" class="mx-auto max-w-5xl px-5 py-12 space-y-16">
-    <!-- Hero -->
-    <section class="flex flex-col md:flex-row items-center gap-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-7 shadow-sm">
-      <div class="h-36 w-36 shrink-0 overflow-hidden rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white shadow-sm">
-        <img src={PROFILE.photo} alt="Omar Hossam - عمر حسام" class="h-full w-full object-cover object-top" />
+  <main id="top" class="mx-auto max-w-6xl px-4 sm:px-6 py-10 sm:py-14 space-y-16">
+    <!-- Hero with Animated White-BG Photo -->
+    <section class="flex flex-col md:flex-row items-center gap-7 sm:gap-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm">
+      <div class="animate-float-slow h-36 w-36 sm:h-40 sm:w-40 shrink-0 overflow-hidden rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white shadow-md hover:scale-105 hover:rotate-1 transition duration-300">
+        <img
+          src={PROFILE.photo}
+          alt="Omar Hossam - عمر حسام"
+          class="h-full w-full object-cover object-top"
+        />
       </div>
+
       <div class="space-y-3 text-center md:text-start">
-        <span class="inline-block rounded-full bg-blue-50 dark:bg-blue-950/70 px-3 py-1 text-xs font-semibold text-blue-700 dark:text-blue-300" data-i18n="role">
-          {PROFILE.role.en}
-        </span>
+        <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+          <span class="inline-block rounded-full bg-blue-50 dark:bg-blue-950/70 px-3 py-1 text-xs font-semibold text-blue-700 dark:text-blue-300" data-i18n="role">
+            {PROFILE.role.en}
+          </span>
+          <span class="inline-block rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1 text-xs font-medium text-slate-700 dark:text-slate-300" data-i18n="location">
+            {PROFILE.location.en}
+          </span>
+        </div>
+
         <h1 class="text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="name">
           {PROFILE.name.en}
         </h1>
-        <p class="max-w-2xl text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="bio">
+
+        <p class="max-w-3xl text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base" data-i18n="bio">
           {PROFILE.bio.en}
+        </p>
+
+        <p class="text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400" data-i18n="openTo">
+          {PROFILE.openTo.en}
         </p>
       </div>
     </section>
 
     <!-- Projects (Clickable to GitHub + Screenshot + 3 Bullets) -->
     <section id="projects" class="space-y-6">
-      <div class="flex items-baseline justify-between gap-2">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
         <h2 class="text-2xl font-bold tracking-tight" data-i18n="projectsHeading">Featured Projects</h2>
         <span class="text-xs text-slate-500 dark:text-slate-400" data-i18n="clickHint">Click any card to view code on GitHub</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {PROJECTS.map((project, idx) => (
           <a
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:border-blue-500 dark:hover:border-blue-400 hover:-translate-y-0.5 transition duration-200"
+            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:border-blue-500 dark:hover:border-blue-400 hover:-translate-y-1 transition duration-200"
           >
             <div class="aspect-video w-full overflow-hidden border-b border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800">
-              <img src={project.image} alt={project.title.en} loading="lazy" class="h-full w-full object-cover group-hover:scale-[1.02] transition duration-200" />
+              <img
+                src={project.image}
+                alt={project.title.en}
+                loading="lazy"
+                class="h-full w-full object-cover group-hover:scale-105 transition duration-300"
+              />
             </div>
+
             <div class="flex flex-1 flex-col justify-between p-5 space-y-4">
               <div class="space-y-2.5">
                 <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400" data-i18n={`proj-${idx}-tag`}>
@@ -106,6 +128,33 @@ const sameAsUrls = [PROFILE.website, ...PROFILE.socials.map((s) => s.url)];
       </div>
     </section>
 
+    <!-- Certificates Section (PNG + Visible Text Underneath for Google Indexing) -->
+    <section id="certificates" class="space-y-6">
+      <h2 class="text-2xl font-bold tracking-tight" data-i18n="certsHeading">Certificates</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {CERTIFICATES.map((cert, cIdx) => (
+          <article class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+            <div class="aspect-video w-full overflow-hidden border-b border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800">
+              <img
+                src={cert.image}
+                alt={cert.title.en}
+                loading="lazy"
+                class="h-full w-full object-cover group-hover:scale-[1.03] transition duration-300"
+              />
+            </div>
+            <div class="p-5 space-y-2">
+              <h3 class="text-base font-bold leading-snug" data-i18n={`cert-${cIdx}-title`}>
+                {cert.title.en}
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n={`cert-${cIdx}-text`}>
+                {cert.certificateText.en}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
     <!-- 1. Stack Section -->
     <section id="stack" class="space-y-6">
       <h2 class="text-2xl font-bold tracking-tight" data-i18n="stackHeading">Tech Stack</h2>
@@ -125,39 +174,79 @@ const sameAsUrls = [PROFILE.website, ...PROFILE.socials.map((s) => s.url)];
       </div>
     </section>
 
-    <!-- 2. Courses Section -->
+    <!-- 2. Courses Section (With Official Links) -->
     <section id="courses" class="space-y-6">
       <h2 class="text-2xl font-bold tracking-tight" data-i18n="coursesHeading">Courses & Programs</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         {COURSES.map((course, cIdx) => (
-          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm space-y-2">
-            <p class="text-xs font-semibold text-blue-600 dark:text-blue-400" data-i18n={`course-${cIdx}-provider`}>
-              {course.provider.en}
-            </p>
-            <h3 class="text-lg font-bold" data-i18n={`course-${cIdx}-title`}>
-              {course.title.en}
-            </h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n={`course-${cIdx}-focus`}>
-              {course.focus.en}
-            </p>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <p class="text-xs font-semibold text-blue-600 dark:text-blue-400" data-i18n={`course-${cIdx}-provider`}>
+                {course.provider.en}
+              </p>
+              <h3 class="text-lg font-bold" data-i18n={`course-${cIdx}-title`}>
+                {course.title.en}
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n={`course-${cIdx}-focus`}>
+                {course.focus.en}
+              </p>
+            </div>
+            <a
+              href={course.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+              data-i18n="officialSite"
+            >
+              Official Program Page →
+            </a>
           </div>
         ))}
       </div>
     </section>
 
-    <!-- 3. Contact (3 Emails) Section -->
+    <!-- Education Section -->
+    <section id="education" class="space-y-6">
+      <h2 class="text-2xl font-bold tracking-tight" data-i18n="eduHeading">Education</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {EDUCATION.map((edu, edIdx) => (
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm space-y-2">
+            <p class="text-xs font-semibold text-blue-600 dark:text-blue-400" data-i18n={`edu-${edIdx}-stage`}>
+              {edu.stage.en}
+            </p>
+            {edu.url ? (
+              <a
+                href={edu.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-block text-base sm:text-lg font-bold hover:text-blue-600 dark:hover:text-blue-400 underline decoration-slate-300 dark:decoration-slate-700 underline-offset-4 transition"
+                data-i18n={`edu-${edIdx}-school`}
+              >
+                {edu.school.en}
+              </a>
+            ) : (
+              <h3 class="text-base sm:text-lg font-bold" data-i18n={`edu-${edIdx}-school`}>
+                {edu.school.en}
+              </h3>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 3. Contact (2 Emails) Section -->
     <section id="contact" class="space-y-6">
-      <h2 class="text-2xl font-bold tracking-tight" data-i18n="contactHeading">Contact Emails</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <h2 class="text-2xl font-bold tracking-tight" data-i18n="contactHeading">Contact</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         {PROFILE.emails.map((item, eIdx) => (
-          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm flex flex-col justify-between gap-4">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1">
               <span class="text-xs font-semibold text-blue-600 dark:text-blue-400" data-i18n={`email-${eIdx}-label`}>
                 {item.label.en}
               </span>
               <p class="font-mono text-sm font-semibold break-all">{item.address}</p>
             </div>
-            <div class="flex items-center gap-3 text-xs font-semibold">
+            <div class="flex items-center gap-2.5 text-xs font-semibold shrink-0">
               <a
                 href={`mailto:${item.address}`}
                 class="rounded-lg bg-blue-600 px-3 py-1.5 text-white hover:bg-blue-700 transition"
@@ -182,8 +271,8 @@ const sameAsUrls = [PROFILE.website, ...PROFILE.socials.map((s) => s.url)];
 
   <!-- Footer -->
   <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-    <div class="mx-auto flex max-w-5xl flex-col sm:flex-row items-center justify-between gap-4 px-5 py-7 text-sm">
-      <div class="text-slate-600 dark:text-slate-400">
+    <div class="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 py-7 text-sm">
+      <div class="text-slate-600 dark:text-slate-400 text-center sm:text-start">
         <span>Omar Hossam</span> • <span data-i18n="rights">All rights reserved.</span>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-4 font-medium">
@@ -202,7 +291,7 @@ const sameAsUrls = [PROFILE.website, ...PROFILE.socials.map((s) => s.url)];
   </footer>
 
   <!-- Client Script: Theme Toggle + EN/AR Toggle + Copy Email -->
-  <script is:inline define:vars={{ PROFILE, STACK, COURSES, PROJECTS }}>
+  <script is:inline define:vars={{ PROFILE, EDUCATION, CERTIFICATES, STACK, COURSES, PROJECTS }}>
     const langBtn = document.getElementById('lang-toggle');
     const themeBtn = document.getElementById('theme-toggle');
     let lang = 'en';
@@ -229,18 +318,25 @@ const sameAsUrls = [PROFILE.website, ...PROFILE.socials.map((s) => s.url)];
         toggleLabel: 'العربية',
         dir: 'ltr',
         navProjects: 'Projects',
+        navCerts: 'Certificates',
         navStack: 'Stack',
         navCourses: 'Courses',
+        navEdu: 'Education',
         navContact: 'Contact',
         role: PROFILE.role.en,
+        location: PROFILE.location.en,
         name: PROFILE.name.en,
         bio: PROFILE.bio.en,
+        openTo: PROFILE.openTo.en,
         projectsHeading: 'Featured Projects',
         clickHint: 'Click any card to view code on GitHub',
         viewGithub: 'View on GitHub →',
+        certsHeading: 'Certificates',
         stackHeading: 'Tech Stack',
         coursesHeading: 'Courses & Programs',
-        contactHeading: 'Contact Emails',
+        officialSite: 'Official Program Page →',
+        eduHeading: 'Education',
+        contactHeading: 'Contact',
         sendMail: 'Send Email',
         copyMail: 'Copy',
         copiedMail: 'Copied!',
@@ -250,18 +346,25 @@ const sameAsUrls = [PROFILE.website, ...PROFILE.socials.map((s) => s.url)];
         toggleLabel: 'English',
         dir: 'rtl',
         navProjects: 'المشاريع',
+        navCerts: 'الشهادات',
         navStack: 'التقنيات',
         navCourses: 'الدورات والبرامج',
-        navContact: 'البريد الإلكتروني',
+        navEdu: 'التعليم',
+        navContact: 'التواصل',
         role: PROFILE.role.ar,
+        location: PROFILE.location.ar,
         name: PROFILE.name.ar,
         bio: PROFILE.bio.ar,
+        openTo: PROFILE.openTo.ar,
         projectsHeading: 'أبرز المشاريع',
         clickHint: 'اضغط على أي بطاقة لعرض الكود على GitHub',
         viewGithub: 'عرض الكود على GitHub ←',
+        certsHeading: 'الشهادات',
         stackHeading: 'الأدوات والتقنيات',
         coursesHeading: 'الدورات والبرامج الحالية',
-        contactHeading: 'عناوين البريد الإلكتروني',
+        officialSite: 'الموقع الرسمي للبرنامج ←',
+        eduHeading: 'التعليم',
+        contactHeading: 'البريد الإلكتروني',
         sendMail: 'إرسال بريد',
         copyMail: 'نسخ',
         copiedMail: 'تم النسخ!',
@@ -280,6 +383,13 @@ const sameAsUrls = [PROFILE.website, ...PROFILE.socials.map((s) => s.url)];
       });
     });
 
+    CERTIFICATES.forEach((c, i) => {
+      dictionary.en[`cert-${i}-title`] = c.title.en;
+      dictionary.en[`cert-${i}-text`] = c.certificateText.en;
+      dictionary.ar[`cert-${i}-title`] = c.title.ar;
+      dictionary.ar[`cert-${i}-text`] = c.certificateText.ar;
+    });
+
     STACK.forEach((g, i) => {
       dictionary.en[`stack-${i}-cat`] = g.category.en;
       dictionary.ar[`stack-${i}-cat`] = g.category.ar;
@@ -292,6 +402,13 @@ const sameAsUrls = [PROFILE.website, ...PROFILE.socials.map((s) => s.url)];
       dictionary.ar[`course-${i}-provider`] = c.provider.ar;
       dictionary.ar[`course-${i}-title`] = c.title.ar;
       dictionary.ar[`course-${i}-focus`] = c.focus.ar;
+    });
+
+    EDUCATION.forEach((ed, i) => {
+      dictionary.en[`edu-${i}-stage`] = ed.stage.en;
+      dictionary.en[`edu-${i}-school`] = ed.school.en;
+      dictionary.ar[`edu-${i}-stage`] = ed.stage.ar;
+      dictionary.ar[`edu-${i}-school`] = ed.school.ar;
     });
 
     PROFILE.emails.forEach((e, i) => {
