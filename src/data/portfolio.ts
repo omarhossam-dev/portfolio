@@ -185,7 +185,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'tatawwa-egypt',
     title: { en: 'Tatawwa Egypt', ar: 'تطوع مصر — Tatawwa Egypt' },
     tag: { en: 'CKP 2027 Entry', ar: 'مشاركة جائزة المبدع الصغير 2027' },
-    image: '/images/parveender-coming-soon-hour-glass-4721933_1920.png',
+    image: '/images/tatawwa-egypt.png',
     githubUrl: 'https://github.com/omarhossam-dev/tatawwa-egypt',
     bullets: {
       en: [
