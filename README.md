@@ -1,46 +1,20 @@
-# Astro Starter Kit: Basics
+# omarhossam.dev
 
-```sh
-pnpm create astro@latest -- --template basics
-```
+Personal portfolio website for **Omar Hossam** (`omarhossam.dev`), built with **Astro**, **TypeScript**, and **Tailwind CSS v3**, with English and Arabic (`RTL`/`LTR`) support and light/dark theming.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Features
+- **Bilingual Support:** Instant switching between English and Arabic (`dir="ltr"` / `dir="rtl"`).
+- **Theme Toggle + System Support:** Light and dark mode with `localStorage` persistence and system preference fallback.
+- **Featured Projects:** Links directly to project repositories on GitHub with key highlights.
+- **Certificates, Courses, Stack & Education:** Showcases current learning, certifications, technical stack, and academic background.
+- **SEO Ready:** Includes Open Graph tags, canonical URLs, `Person` and `WebSite` JSON-LD structured data, and `@astrojs/sitemap`.
 
-## 🚀 Project Structure
+## Contact
 
-Inside of your Astro project, you'll see the following folders and files:
+- **Website**: omarhossam.dev
+- **Primary Email**: omar@omarhossam.dev
+- **Academic & Social**: omarhossam50@proton.me
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+## License
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+This project is licensed under the **MIT License**.
