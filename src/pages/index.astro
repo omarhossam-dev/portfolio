@@ -1,11 +1,194 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROFILE, PROJECTS } from '../data/portfolio';
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout
+  title="Omar Hossam | Full-Stack Developer"
+  description="Official portfolio of Omar Hossam — Full-Stack Developer, JPLP Fellow, and CKP 2027 participant."
+>
+  <!-- Top Bar with EN / AR Switcher -->
+  <header class="sticky top-0 z-20 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
+      <a href="#top" class="text-lg font-bold tracking-tight" data-i18n="brand">
+        omarhossam.dev
+      </a>
+
+      <div class="flex items-center gap-3">
+        <a href="#projects" class="text-sm font-medium text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white" data-i18n="navProjects">
+          Projects
+        </a>
+        <button
+          id="lang-toggle"
+          type="button"
+          class="rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+        >
+          العربية
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-5xl px-5 py-12 space-y-16">
+    <!-- Hero with White-BG Photo -->
+    <section class="flex flex-col md:flex-row items-center gap-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-7 shadow-sm">
+      <div class="h-36 w-36 shrink-0 overflow-hidden rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white shadow-sm">
+        <img
+          src={PROFILE.photo}
+          alt={PROFILE.name.en}
+          class="h-full w-full object-cover object-top"
+        />
+      </div>
+
+      <div class="space-y-3 text-center md:text-start">
+        <span class="inline-block rounded-full bg-blue-50 dark:bg-blue-950/70 px-3 py-1 text-xs font-semibold text-blue-700 dark:text-blue-300" data-i18n="role">
+          {PROFILE.role.en}
+        </span>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="name">
+          {PROFILE.name.en}
+        </h1>
+        <p class="max-w-2xl text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="bio">
+          {PROFILE.bio.en}
+        </p>
+      </div>
+    </section>
+
+    <!-- Projects Section: Screenshot + 3 Bullet Points + Clickable to GitHub -->
+    <section id="projects" class="space-y-6">
+      <div class="flex items-baseline justify-between">
+        <h2 class="text-2xl font-bold tracking-tight" data-i18n="projectsHeading">
+          Featured Projects
+        </h2>
+        <span class="text-xs text-slate-500 dark:text-slate-400" data-i18n="clickHint">
+          Click any card to view code on GitHub
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {PROJECTS.map((project, idx) => (
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:border-blue-500 dark:hover:border-blue-400 hover:-translate-y-0.5 transition duration-200"
+          >
+            <!-- Project Screenshot -->
+            <div class="aspect-video w-full overflow-hidden border-b border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800">
+              <img
+                src={project.image}
+                alt={project.title.en}
+                loading="lazy"
+                class="h-full w-full object-cover group-hover:scale-[1.02] transition duration-200"
+              />
+            </div>
+
+            <!-- Title + 3 Bullet Points -->
+            <div class="flex flex-1 flex-col justify-between p-5 space-y-4">
+              <div class="space-y-2.5">
+                <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400" data-i18n={`proj-${idx}-tag`}>
+                  {project.tag.en}
+                </span>
+                <h3 class="text-lg font-bold group-hover:text-blue-600 dark:group-hover:text-blue-400 transition" data-i18n={`proj-${idx}-title`}>
+                  {project.title.en}
+                </h3>
+                <ul class="list-disc ps-5 space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+                  <li data-i18n={`proj-${idx}-b0`}>{project.bullets.en[0]}</li>
+                  <li data-i18n={`proj-${idx}-b1`}>{project.bullets.en[1]}</li>
+                  <li data-i18n={`proj-${idx}-b2`}>{project.bullets.en[2]}</li>
+                </ul>
+              </div>
+
+              <div class="pt-2 text-xs font-semibold text-blue-600 dark:text-blue-400" data-i18n="viewGithub">
+                View on GitHub →
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer with Social Links -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+    <div class="mx-auto flex max-w-5xl flex-col sm:flex-row items-center justify-between gap-4 px-5 py-7 text-sm">
+      <div class="text-slate-600 dark:text-slate-400">
+        <span>omar@omarhossam.dev</span> • <span data-i18n="rights">All rights reserved.</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 font-medium">
+        {PROFILE.socials.map((s) => (
+          <a
+            href={s.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-slate-700 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400 transition"
+          >
+            {s.name}
+          </a>
+        ))}
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightweight Client Script for EN <-> AR + RTL/LTR -->
+  <script is:inline define:vars={{ PROFILE, PROJECTS }}>
+    const btn = document.getElementById('lang-toggle');
+    let lang = 'en';
+
+    const dictionary = {
+      en: {
+        toggleLabel: 'العربية',
+        dir: 'ltr',
+        brand: 'omarhossam.dev',
+        navProjects: 'Projects',
+        role: PROFILE.role.en,
+        name: PROFILE.name.en,
+        bio: PROFILE.bio.en,
+        projectsHeading: 'Featured Projects',
+        clickHint: 'Click any card to view code on GitHub',
+        viewGithub: 'View on GitHub →',
+        rights: 'All rights reserved.',
+      },
+      ar: {
+        toggleLabel: 'English',
+        dir: 'rtl',
+        brand: 'omarhossam.dev',
+        navProjects: 'المشاريع',
+        role: PROFILE.role.ar,
+        name: PROFILE.name.ar,
+        bio: PROFILE.bio.ar,
+        projectsHeading: 'أبرز المشاريع',
+        clickHint: 'اضغط على أي بطاقة لعرض الكود على GitHub',
+        viewGithub: 'عرض الكود على GitHub ←',
+        rights: 'جميع الحقوق محفوظة.',
+      },
+    };
+
+    PROJECTS.forEach((p, i) => {
+      dictionary.en[`proj-${i}-tag`] = p.tag.en;
+      dictionary.en[`proj-${i}-title`] = p.title.en;
+      dictionary.ar[`proj-${i}-tag`] = p.tag.ar;
+      dictionary.ar[`proj-${i}-title`] = p.title.ar;
+      [0, 1, 2].forEach((b) => {
+        dictionary.en[`proj-${i}-b${b}`] = p.bullets.en[b];
+        dictionary.ar[`proj-${i}-b${b}`] = p.bullets.ar[b];
+      });
+    });
+
+    function applyLang(nextLang) {
+      lang = nextLang;
+      const dict = dictionary[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = dict.dir;
+      if (btn) btn.textContent = dict.toggleLabel;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (key && dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    btn?.addEventListener('click', () => {
+      applyLang(lang === 'en' ? 'ar' : 'en');
+    });
+  </script>
+</BaseLayout>
