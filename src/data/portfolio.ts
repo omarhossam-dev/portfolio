@@ -73,8 +73,8 @@ export const PROFILE = {
     { name: 'GitHub', url: 'https://github.com/omarhossam-dev' },
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/omarhossam-dev' },
     { name: 'Wuzuuf', url: 'https://wuzzuf.net/me/omarhossam-dev' },
-    { name: 'Dev.to', url: 'https://www.dev.to/omarhossam-dev' },
     { name: 'Facebook', url: 'https://www.facebook.com/omarhossamdev' },
+    { name: 'Dev.to', url: 'https://www.dev.to/omarhossam-dev' },
     { name: 'Hackatime', url: 'https://hackatime.hackclub.com/@omarhossam-dev' },
   ],
 };
@@ -86,7 +86,7 @@ export const EDUCATION: EducationItem[] = [
       en: 'El Abbassia Secondary Military School for Boys, Alexandria',
       ar: 'مدرسة العباسية الثانوية العسكرية بنين بالإسكندرية',
     },
-    url: 'https://ar.wikipedia.org/wiki/%D9%85%D8%AF%D8%B1%D8%B3%D8%A9_%D8%A7%D9%84%D8%B9%D8%A8%D8%A7%D8%B3%D9%8A%D8%A9_%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A%D8%A9',
+    url: 'https://en.wikipedia.org/wiki/El_Abbasia_secondary_school',
   }
 ];
 
