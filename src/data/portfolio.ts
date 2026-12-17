@@ -62,16 +62,17 @@ export const PROFILE = {
   emails: [
     {
       label: { en: 'Primary Email', ar: 'البريد الأساسي' },
-      address: 'omar@omarhossam.dev',
+      address: 'omarhossam50@proton.me',
     },
     {
-      label: { en: 'Academic & Social', ar: 'الأكاديمي و الاجتماعي' },
-      address: 'omarhossam50@proton.me',
+      label: { en: 'Work', ar: 'العمل' },
+      address: 'omar@omarhossam.dev',
     },
   ] as EmailItem[],
   socials: [
     { name: 'GitHub', url: 'https://github.com/omarhossam-dev' },
-    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/omarhossamdev' },
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/omarhossam-dev' },
+    { name: 'Wuzuuf', url: 'https://wuzzuf.net/me/omarhossam-dev' },
     { name: 'Dev.to', url: 'https://www.dev.to/omarhossam-dev' },
     { name: 'Facebook', url: 'https://www.facebook.com/omarhossamdev' },
     { name: 'Hackatime', url: 'https://hackatime.hackclub.com/@omarhossam-dev' },
@@ -86,17 +87,22 @@ export const EDUCATION: EducationItem[] = [
       ar: 'مدرسة العباسية الثانوية العسكرية بنين بالإسكندرية',
     },
     url: 'https://ar.wikipedia.org/wiki/%D9%85%D8%AF%D8%B1%D8%B3%D8%A9_%D8%A7%D9%84%D8%B9%D8%A8%D8%A7%D8%B3%D9%8A%D8%A9_%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A%D8%A9',
-  },
-  {
-    stage: { en: 'Preparatory School', ar: 'المرحلة الإعدادية' },
-    school: {
-      en: 'Abu El Ezz El Hariry Preparatory School',
-      ar: 'مدرسة أبو العز الحريري الإعدادية',
-    },
-  },
+  }
 ];
 
 export const CERTIFICATES: CertificateItem[] = [
+  {
+    id: 'freecodecamp-rwd-2024',
+    title: {
+      en: 'freeCodeCamp Legacy Responsive Web Design (300 Hours • Oct 4, 2024)',
+      ar: 'شهادة تصميم الويب المتجاوب من freeCodeCamp (300 ساعة • 4 أكتوبر 2024)',
+    },
+    image: '/images/cert-freecodecamp-rwd.png',
+    certificateText: {
+      en: 'freeCodeCamp Legacy Responsive Web Design developer certification representing approximately 300 hours of coursework in HTML5, CSS, Flexbox, CSS Grid, and responsive layouts, issued October 4, 2024.',
+      ar: 'شهادة مطور Legacy Responsive Web Design من freeCodeCamp الممثلة لنحو 300 ساعة من العمل التطبيقي في HTML وCSS وFlexbox وCSS Grid والتصميم المتجاوب، بتاريخ 4 أكتوبر 2024.',
+    },
+  },
   {
     id: 'kangaroo-math-2025',
     title: {
@@ -119,18 +125,6 @@ export const CERTIFICATES: CertificateItem[] = [
     certificateText: {
       en: 'Kangaroo International Linguistics Contest (English 2025), held December 19–20, 2025, featuring the Romanian stamp from Dr. Boris Singer, PhD, with signature.',
       ar: 'مسابقة كانجارو الدولية للغويات — اللغة الإنجليزية 2025، المنعقدة يومي 19 و20 ديسمبر 2025، وتحمل الختم الروماني من د. بوريس سينجر (Dr. Boris Singer, PhD) مع التوقيع.',
-    },
-  },
-  {
-    id: 'freecodecamp-rwd-2024',
-    title: {
-      en: 'freeCodeCamp Legacy Responsive Web Design (300 Hours • Oct 4, 2024)',
-      ar: 'شهادة تصميم الويب المتجاوب من freeCodeCamp (300 ساعة • 4 أكتوبر 2024)',
-    },
-    image: '/images/cert-freecodecamp-rwd.png',
-    certificateText: {
-      en: 'freeCodeCamp Legacy Responsive Web Design developer certification representing approximately 300 hours of coursework in HTML5, CSS, Flexbox, CSS Grid, and responsive layouts, issued October 4, 2024.',
-      ar: 'شهادة مطور Legacy Responsive Web Design من freeCodeCamp الممثلة لنحو 300 ساعة من العمل التطبيقي في HTML وCSS وFlexbox وCSS Grid والتصميم المتجاوب، بتاريخ 4 أكتوبر 2024.',
     },
   },
 ];
